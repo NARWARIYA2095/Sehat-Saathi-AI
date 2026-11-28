@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#087f72">
+  <title>SEHAT SAATHI AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>💚 SEHAT SAATHI AI</h1>
+    <p>Your Voice-First Healthcare Companion</p>
+    <button id="languageBtn">हिंदी / English</button>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <h2 id="welcomeTitle">Your Health, Our Priority</h2>
+      <p id="welcomeText">
+        Healthcare guidance for everyone through AI and voice.
+      </p>
+      <button id="voiceBtn">🎤 Talk to Sehat Saathi</button>
+      <p id="voiceStatus">Tap to speak</p>
+    </section>
+
+    <section class="features">
+      <h2>Our Healthcare Services</h2>
+
+      <div class="card">
+        <h3>🩺 AI Health Assistant</h3>
+        <p>Understand symptoms and get basic health guidance.</p>
+        <button onclick="openFeature('symptoms')">Explore</button>
+      </div>
+
+      <div class="card">
+        <h3>🥗 Diet & Fitness</h3>
+        <p>Personalized diet, exercise and yoga guidance.</p>
+        <button onclick="openFeature('diet')">Explore</button>
+      </div>
+
+      <div class="card">
+        <h3>🤰 Women & Child Care</h3>
+        <p>Pregnancy, child growth and women's health education.</p>
+        <button onclick="openFeature('women')">Explore</button>
+      </div>
+
+      <div class="card">
+        <h3>🏥 Smart Hospital</h3>
+        <p>Hospital finder, QR-based OPD tokens and appointments.</p>
+        <button onclick="openFeature('hospital')">Explore</button>
+      </div>
+
+      <div class="card">
+        <h3>💊 Medicine Reminders</h3>
+        <p>Medicine schedules and health record management.</p>
+        <button onclick="openFeature('medicine')">Explore</button>
+      </div>
+
+      <div class="card">
+        <h3>🚨 Emergency Support</h3>
+        <p>Emergency guidance and ambulance support.</p>
+        <button onclick="openFeature('emergency')">Explore</button>
+      </div>
+
+      <div class="card">
+        <h3>🇮🇳 Government Health Schemes</h3>
+        <p>Information about Ayushman Bharat and other schemes.</p>
+        <button onclick="openFeature('schemes')">Explore</button>
+      </div>
+    </section>
+
+    <section id="featureOutput">
+      <h2>Welcome to Sehat Saathi AI</h2>
+      <p>Select any healthcare service above.</p>
+    </section>
+
+    <p class="disclaimer">
+      This app provides health education and does not replace
+      professional medical advice or emergency care.
+    </p>
+  </main>
+
+  <footer>
+    <p>💚 Built for Scaler x Wispr Flow Hackathon</p>
+    <p>SEHAT SAATHI AI © 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
