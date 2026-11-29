@@ -90,22 +90,33 @@
 </section>
 <script>
 function sendToAI(){
-  let text = document.getElementById('userText').value;
+  <script>
+function sendToAI(){
+  let text = document.getElementById('userText').value.toLowerCase();
   let photo = document.getElementById('photoInput').files[0];
-  if(photo){
-    document.getElementById('aiReply').innerText = "Photo mil gayi! Tumne likha: " + text + ". Photo saaf light me lo, aur dard/bukhar ho to doctor ko dikhao.";
-  } else {
-    document.getElementById('aiReply').innerText = "Tumne likha: " + text + ". Aaram karo, paani piyo, 2 din me theek na ho to doctor ko dikhao.";
+  let reply = document.getElementById('aiReply');
+  let ans = "";
+
+  if(text.includes("bukhar") || text.includes("fever")){
+    ans = "🤒 BUKHAR ke liye:\n\n1. Sabse pehle thermometer se bukhar check karo.\n2. Agar 100-102 hai to - Paracetamol le sakte ho, khali pet mat lena.\n3. Din me 8-10 glass paani, nariyal paani, ORS piyo.\n4. Halki khichdi, dal ka paani khao. Thanda paani se patti karo.\n5. 3 din se zyada bukhar, ulti, ya saans me dikkat ho to turant doctor ko dikhao.";
   }
+  else if(text.includes("khansi") || text.includes("cough") || text.includes("sardi") || text.includes("jukam")){
+    ans = "🤧 KHANSI / SARDI ke liye:\n\n1. Garam paani me namak daal ke garare karo, din me 3 baar.\n2. Adrak + shahad + haldi wala doodh piyo.\n3. Thanda paani, ice-cream, dahi 2 din mat khao.\n4. Steam lo - garam paani me Vicks daal ke.\n5. Agar khansi me khoon, 5 din se zyada khansi, ya saans phool raha hai to doctor ko dikhao.";
+  }
+  else if(text.includes("pet") || text.includes("stomach") || text.includes("dast") || text.includes("ulti")){
+    ans = "🤢 PET DARD / DAST ke liye:\n\n1. ORS ka paani thoda-thoda karke piyo.\n2. Halka khana - khichdi, dahi-chawal, kele khao.\n3. Tel-mirch, bahar ka khana bilkul band.\n4. Pet par garam sek karo.\n5. Agar khoon aa raha hai, bahut tez dard hai, ya 1 din me 5 se zyada dast hai to turant doctor ko dikhao.";
+  }
+  else if(text.includes("sar") || text.includes("sir") || text.includes("head")){
+    ans = "🤕 SAR DARD ke liye:\n\n1. 1 glass paani piyo, kabhi-kabhi paani ki kami se hota hai.\n2. Thodi der andhere kamre me aaram karo, mobile mat dekho.\n3. Sar par thande paani ki patti ya balm lagao.\n4. Chai-coffee zyada mat piyo, neend poori karo.\n5. Agar 2 din se zyada, ulti ke saath, ya chot ke baad dard hai to doctor ko dikhao.";
+  }
+  else {
+    ans = "Tumne likha: " + text + "\n\nMeri salah:\n1. Aaram karo, zyada paani piyo.\n2. Halka khana khao, bahar ka khana mat khao.\n3. Apni problem thodi detail me likho - jaise kab se hai, kitna dard hai.\n4. Agar 2 din me aaram na mile to apne paas ke doctor ko dikhao.";
+  }
+
+  if(photo){
+    ans = "📸 Photo mil gayi! Photo saaf light me li hai, achha kiya.\n\n" + ans;
+  }
+
+  reply.innerText = ans;
 }
 </script>
-  </main>
-
-  <footer>
-    <p>💚 Built for Scaler x Wispr Flow Hackathon</p>
-    <p>SEHAT SAATHI AI © 2026</p>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
-</html>
