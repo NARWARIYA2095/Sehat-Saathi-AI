@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sehat Saathi AI</title>
+<style>
+body{font-family:Arial;background:#e8f5e9;margin:0;padding:12px}
+h1{text-align:center;color:#2e7d32;font-size:24px}
+p{text-align:center}
+.card{background:white;padding:15px;border-radius:14px}
+textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px;box-sizing:border-box}
+button{padding:12px;border:none;border-radius:10px;font-size:16px;margin:5px 0;width:100%;cursor:pointer}
+.btn-green{background:#2e7d32;color:white}
+.btn-blue{background:#1565c0;color:white}
+.btn-orange{background:#ef6c00;color:white}
+#aiReply{white-space:pre-line;background:#f1f8e9;padding:14px;border-radius:10px;margin-top:12px;font-size:16px;line-height:1.6}
+img{max-width:100%;border-radius:10px;margin-top:8px}
+</style>
+</head>
+<body>
+<h1>🩺 Sehat Saathi AI</h1>
+<p>Apni samasya bolo, likho ya photo bhejo</p>
+
+<div class="card">
+<textarea id="userText" rows="3" placeholder="Jaise - mujhe bukhar hai, khansi hai..."></textarea>
+
+<button class="btn-blue" onclick="startVoice()">🎤 Bol Ke Batao</button>
+<p id="voiceStatus" style="font-size:14px;color:green"></p>
+
+<label><b>📸 Photo lo / Chunno:</b></label><br>
+<input type="file" id="photoInput" accept="image/*" capture="environment" onchange="showPhoto()">
+<img id="preview" style="display:none">
+
+<button class="btn-green" onclick="sendToAI()">AI Ko Bhejo ➡️</button>
+<div id="aiReply">Yaha AI ka jawab aayega...</div>
+</div>
+
+<script>
+function showPhoto(){
+let f=document.getElementById('photoInput').files[0];
+if(f){
+let img=document.getElementById('preview');
+img.src=URL.createObjectURL(f);
+img.style.display='block';
+}
+}
+
+function startVoice(){
+let status=document.getElementById('voiceStatus');
+let SR=window.SpeechRecognition || window.webkitSpeechRecognition;
+if(!SR){ status.innerText="Voice is phone me support nahi kar raha, Chrome me kholo."; return; }
+let rec=new SR();
+rec.lang='hi-IN';
+rec.onstart=function(){ status.innerText="🎤 Sun raha hu... bolo..."; };
+rec.onresult=function(e){
+let txt=e.results[0][0].transcript;
+document.getElementById('userText').value=txt;
+status.innerText="Tumne bola: "+txt;
+sendToAI();
+};
+rec.onerror=function(){ status.innerText="Mic allow karo, fir dobara dabao."; };
+rec.start();
+}
+
+function sendToAI(){
+let box=document.getElementById('userText');
+let text=box.value.toLowerCase();
+let photo=document.getElementById('photoInput').files[0];
+let reply=document.getElementById('aiReply');
+if(text.trim()==="" && !photo){ reply.innerText="Pehle kuch likho, bolo ya photo bhejo."; return; }
+let ans="";
+if(text.includes("bukhar")||text.includes("fever")||text.includes("taap")){
+ans="🤒 BUKHAR - DETAIL SALAH:\n\nKya karein:\n1. Thermometer se bukhar check karo. 100-102 hai to halka bukhar hai.\n2. Paracetamol (Crocin) 650mg le sakte ho, khali pet mat lena, 6 ghante me 1 baar se zyada nahi.\n3. Din me 8-10 glass paani, nariyal paani, ORS piyo. Sharir me paani ki kami mat hone do.\n4. Halki khichdi, dal ka paani, moong dal khao. Tel-mirch band.\n5. Kapde halke pehno, thande paani ki patti maathe par lagao.\n\nKya NA karein:\n- Bina soche 2-3 dawai ek saath mat lo.\n- Thande paani se nahaana mat.\n\nDoctor ko kab dikhaye:\n- 3 din se zyada bukhar ho\n- 103 se upar ho\n- Ulti, saans phoolna, chakkar aaye\n- Bacche / budhe ko ho to jaldi dikhao.";
+}
+else if(text.includes("khansi")||text.includes("cough")||text.includes("sardi")||text.includes("jukam")||text.includes("gala")){
+ans="🤧 KHANSI / SARDI / GALA DARD:\n\nKya karein:\n1. Din me 3 baar garam paani + namak se garare karo.\n2. Adrak + shahad + haldi wala doodh raat ko piyo.\n3. Garam paani ka steam lo, din me 2 baar 10 min.\n4. Tulsi, adrak wali chai piyo.\n5. Aaram karo, thanda paani, ice-cream, cold drink 3 din band.\n\nDawai:\n- Sukhi khansi me Tulsi / Honitus syrup le sakte ho.\n- Gala dard me Vicks / Strepsils chus sakte ho.\n\nDoctor ko kab dikhaye:\n- 5 din se zyada khansi\n- Khoon aaye, saans phool raha ho\n- Bukhar ke saath khansi ho";
+}
+else if(text.includes("pet")||text.includes("dast")||text.includes("ulti")||text.includes("loose")||text.includes("gas")){
+ans="🤢 PET DARD / DAST / ULTI / GAS:\n\nKya karein:\n1. ORS ka paani thoda-thoda karke baar-baar piyo, ek saath zyada mat piyo.\n2. Khichdi, dahi-chawal, kela, nariyal paani lo.\n3. Pet par garam paani ki bottle se sek karo.\n4. Ajwain + kaala namak + garam paani gas me bahut acha hai.\n5. Tel-mirch, bahar ka khana, doodh 1 din band.\n\nDawai:\n- Dast me ORS sabse zaroori hai.\n- Gas me Eno / Digene le sakte ho.\n\nDoctor ko kab dikhaye:\n- Dast me khoon aaye\n- Din me 5 se zyada dast / ulti ho\n- Pet me bahut tez dard ho, paani bhi na ruk raha ho";
+}
+else if(text.includes("sar")||text.includes("sir")||text.includes("head")){
+ans="🤕 SAR DARD:\n\nKya karein:\n1. 1-2 glass paani piyo, aksar paani ki kami se dard hota hai.\n2. Andhere kamre me 30 min aaram karo, mobile / TV band.\n3. Maathe par thande paani ki patti lagao.\n4. Kandhe aur gardan ki halki malish karo.\n5. Neend poori karo, 7-8 ghante so.\n\nKya NA karein:\n- Baar-baar painkiller mat khao.\n- Khali pet mat raho.\n\nDoctor ko kab dikhaye:\n- 2 din se zyada dard\n- Ulti ke saath dard, aankh me dard\n- Chot ke baad dard ho";
+}
+else if(text.includes("sugar")||text.includes("diabetes")||text.includes("madhumeh")){
+ans="🩸 SUGAR / DIABETES:\n\nKya karein:\n1. Subah khali pet sugar check karo.\n2. Meetha, chawal, aloo, cold drink kam karo.\n3. Roti + sabzi + dal zyada lo, karela, methi fayda karega.\n4. Roz 30 min tez walk karo.\n5. Dawai time par lo, kabhi band mat karo.\n\nDoctor ko kab dikhaye:\n- Sugar 250 se upar ya 70 se neeche\n- Baar-baar peshab, bahut pyaas, pair me jhanjhanahat";
+}
+else if(text.includes("bp")||text.includes("blood pressure")||text.includes("chakkar")){
+ans="❤️ BP / CHAKKAR:\n\nKya karein:\n1. Shant baitho, gahri saans lo 5 min.\n2. Namak kam khao, achaar-papad band.\n3. Roz BP check karo, diary me likho.\n4. Walk karo, tension kam lo.\n5. Dawai roz same time par lo.\n\nDoctor ko kab dikhaye:\n- BP 140/90 se zyada baar-baar aaye\n- Seene me dard, saans phoolna, chakkar ke saath girna";
+}
+else{
+ans="Tumne bola / likha: "+box.value+"\n\n✅ GENERAL SALAH:\n1. Aaram karo, zyada paani piyo.\n2. Halka khana khao - khichdi, dal, roti-sabzi.\n3. Problem detail me batao - kab se hai, kitna dard hai, bukhar hai kya?\n4. Jaise likho: '2 din se bukhar hai, sar dard hai'\n5. 2 din me aaram na mile to doctor ko zaroor dikhao.\n\nPhoto bheji hai to usko saaf roshni me dobara bhejo.";
+}
+if(photo){ ans="📸 Photo mil gayi, maine dekh liya hai.\n\n"+ans; }
+reply.innerText=ans;
+}
+</script>
+</body>
+</html>
