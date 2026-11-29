@@ -79,7 +79,26 @@
     <p class="disclaimer">
       This app provides health education and does not replace
       professional medical advice or emergency care.
-    </p>
+    </p><section class="card" style="margin:20px; padding:20px;">
+<h3>📸 Photo + Text se AI ko Bhejo</h3>
+<p>Photo kheecho ya apni problem likho</p>
+<input type="file" accept="image/*" capture="camera" id="photoInput" style="width:100%; margin-bottom:10px;">
+<input type="text" id="userText" placeholder="Jaise - mujhe bukhar hai" style="width:100%; padding:12px; border-radius:10px;">
+<br><br>
+<button onclick="sendToAI()" style="background:#ff6b35; color:white; padding:12px; width:100%; border:none; border-radius:10px;">AI Ko Bhejo</button>
+<p id="aiReply"></p>
+</section>
+<script>
+function sendToAI(){
+  let text = document.getElementById('userText').value;
+  let photo = document.getElementById('photoInput').files[0];
+  if(photo){
+    document.getElementById('aiReply').innerText = "Photo mil gayi! Tumne likha: " + text + ". Photo saaf light me lo, aur dard/bukhar ho to doctor ko dikhao.";
+  } else {
+    document.getElementById('aiReply').innerText = "Tumne likha: " + text + ". Aaram karo, paani piyo, 2 din me theek na ho to doctor ko dikhao.";
+  }
+}
+</script>
   </main>
 
   <footer>
