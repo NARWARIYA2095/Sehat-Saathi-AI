@@ -68,26 +68,4 @@ Advanced AI Healthcare Assistant
 Hospital and Government Service Integrations
 Real-Time OPD Token Support
 Personalized Health Guidance
-🏆 Built For
-Scaler x Wispr Flow Voice-First Hackathon<!-- Photo + Text Chat -->
-<div style="padding:20px; background:#fff; border-radius:15px; margin:20px;">
-<h3>📸 Photo ya Text Bhejo</h3>
-<input type="file" accept="image/*" capture="camera" id="photoInput">
-<br><br>
-<input type="text" id="userText" placeholder="Apni problem likho... jaise - mujhe bukhar hai" style="width:100%; padding:12px; border-radius:10px;">
-<br><br>
-<button onclick="sendToAI()" style="background:#ff6b35; color:white; padding:12px; width:100%; border:none; border-radius:10px;">AI Ko Bhejo</button>
-<p id="aiReply"></p>
-</div>
-
-<script>
-function sendToAI(){
-  let text = document.getElementById('userText').value;
-  let photo = document.getElementById('photoInput').files[0];
-  if(photo){
-    document.getElementById('aiReply').innerText = "Photo mil gayi! Isme " + photo.name + " dikh raha hai. Kripya photo saaf light me lo aur agar dard, khujli ya bukhar hai to paas ke doctor ko dikhao. Tumhari problem: " + text;
-  } else {
-    document.getElementById('aiReply').innerText = "Tumne likha: " + text + ". Iske liye aaram karo, paani piyo aur 2 din me theek na ho to doctor ko dikhao.";
-  }
-}
-</script>
+🏆 Built
