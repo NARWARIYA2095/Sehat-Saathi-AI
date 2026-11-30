@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEHAT SAATHI AI</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#e0f7fa,#e8f5e9);
+ color:#173b38;
+}
+header{
+ background:#087e72;color:white;
+ text-align:center;padding:22px 12px;
+}
+header h1{margin:0;font-size:27px}
+header p{margin:8px 0 0}
+.container{
+ max-width:750px;margin:18px auto;padding:15px;
+}
+.card{
+ background:white;border-radius:18px;
+ padding:18px;margin-bottom:15px;
+ box-shadow:0 3px 14px #00000012;
+}
+h2{color:#087e72}
+#chat{
+ min-height:180px;max-height:420px;
+ overflow-y:auto;
+}
+.message{
+ padding:13px;margin:10px 0;
+ border-radius:12px;line-height:1.6;
+ white-space:pre-wrap;
+}
+.user{background:#e0f2f1;text-align:right}
+.ai{background:#f1f8e9}
+textarea{
+ width:100%;min-height:100px;
+ border:1px solid #b5ccc5;border-radius:12px;
+ padding:13px;font-size:16px;
+}
+button{
+ border:0;border-radius:12px;
+ padding:13px 16px;margin:5px;
+ font-size:15px;font-weight:bold;
+ cursor:pointer;
+}
+.primary{background:#087e72;color:white}
+.voice{background:#ff8f00;color:white}
+.secondary{background:#e0f2f1;color:#075e55}
+button:disabled{opacity:.5}
+.status{font-size:14px;color:#56716c}
+.small{font-size:13px;color:#637a75}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>💚 SEHAT SAATHI AI</h1>
+<p>Your Personal Healthcare Assistant</p>
+<p>आपकी सेहत, हमारी प्राथमिकता</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>नमस्ते! मैं आपका Sehat Saathi हूँ। 👋</h2>
+<p>
+मुझसे अपनी सेहत, बीमारी, लक्षण, खानपान,
+व्यायाम, दवाइयों और स्वास्थ्य योजनाओं के बारे में पूछें।
+</p>
+<p class="small">
+आप हिंदी या अंग्रेजी में बोलकर अथवा लिखकर सवाल पूछ सकते हैं।
+</p>
+</div>
+
+<div class="card">
+<h2>🎤 Voice Assistant</h2>
+<p class="status" id="status">
+माइक बटन दबाकर एक बार अपना सवाल बोलें।
+</p>
+<button class="voice" id="micBtn" onclick="startListening()">
+🎤 बोलकर पूछें
+</button>
+<button class="secondary" onclick="stopListening()">
+रोकें
+</button>
+<button class="secondary" onclick="stopSpeaking()">
+🔇 आवाज बंद करें
+</button>
+</div>
+
+<div class="card">
+<h2>💬 अपना सवाल लिखें</h2>
+<textarea id="question"
+placeholder="उदाहरण: कमजोरी दूर करने के लिए डाइट प्लान बताइए..."></textarea>
+<button class="primary" onclick="askAI()">
+पूछें ➤
+</button>
+<button class="secondary" onclick="clearChat()">
+नई बातचीत
+</button>
+</div>
+
+<div class="card">
+<h2>🩺 आपका स्वास्थ्य सहायक</h2>
+<div id="chat">
+<div class="message ai">
+नमस्ते! 😊 मैं आपकी कैसे मदद कर सकता हूँ?
+अपना सवाल पूछिए।
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>🌿 मैं किन विषयों में मदद कर सकता हूँ?</h2>
+<p>1. बीमारी और लक्षणों की जानकारी</p>
+<p>2. डाइट और पोषण योजना</p>
+<p>3. वजन बढ़ाने और स्वस्थ रहने के सुझाव</p>
+<p>4. एक्सरसाइज और योग</p>
+<p>5. महिलाओं और बच्चों का स्वास्थ्य</p>
+<p>6. बुजुर्गों की स्वास्थ्य देखभाल</p>
+<p>7. दवाइयों की सामान्य जानकारी</p>
+<p>8. डॉक्टर और अस्पताल की जानकारी</p>
+<p>9. लैब टेस्ट की जानकारी</p>
+<p>10. सरकारी स्वास्थ्य योजनाएँ</p>
+</div>
+
+<div class="card">
+<h2>⚠️ जरूरी स्वास्थ्य सूचना</h2>
+<p>
+यह सहायक सामान्य स्वास्थ्य जानकारी देता है।
+यह डॉक्टर की जांच, निदान या इलाज का विकल्प नहीं है।
+बिना डॉक्टर की सलाह दवा शुरू या बंद न करें।
+गंभीर लक्षणों में तुरंत चिकित्सा सहायता लें।
+</p>
+</div>
+
+</div>
+
+<script>
+// वास्तविक AI के लिए अपने सुरक्षित बैकएंड का URL यहाँ जोड़ें.
+// API key को कभी इस HTML में न डालें.
+const AI_API_URL = "";
+
+let recognition = null;
+let listening = false;
+let busy = false;
+
+const statusBox = document.getElementById("status");
+const micBtn = document.getElementById("micBtn");
+const chat = document.getElementById("chat");
+
+function addMessage(text,type){
+ const div=document.createElement("div");
+ div.className="message "+type;
+ div.textContent=text;
+ chat.appendChild(div);
+ chat.scrollTop=chat.scrollHeight;
+}
+
+function stopSpeaking(){
+ if("speechSynthesis" in window){
+  window.speechSynthesis.cancel();
+ }
+}
+
+function speak(text){
+ if(!("speechSynthesis" in window)) return;
+ stopSpeaking();
+ const speech=new SpeechSynthesisUtterance(text);
+ speech.lang=/[\u0900-\u097F]/.test(text)?"hi-IN":"en-IN";
+ speech.rate=0.95;
+ window.speechSynthesis.speak(speech);
+}
+
+function startListening(){
+ const SpeechRecognition =
+ window.SpeechRecognition || window.webkitSpeechRecognition;
+
+ if(!SpeechRecognition){
+  statusBox.textContent=
+  "आपके ब्राउज़र में Voice Recognition उपलब्ध नहीं है। Chrome में प्रयास करें।";
+  return;
+ }
+
+ if(listening) return;
+
+ recognition=new SpeechRecognition();
+ recognition.lang="hi-IN";
+ recognition.continuous=false;
+ recognition.interimResults=false;
+ recognition.maxAlternatives=1;
+
+ recognition.onstart=()=>{
+  listening=true;
+  micBtn.disabled=true;
+  statusBox.textContent="🎙️ सुन रहा हूँ... अपना सवाल बोलिए।";
+ };
+
+ recognition.onresult=(event)=>{
+  const spoken=event.results[0][0].transcript;
+  document.getElementById("question").value=spoken;
+  statusBox.textContent="आपका सवाल समझ गया। जवाब तैयार कर रहा हूँ...";
+ };
+
+ recognition.onerror=(event)=>{
+  statusBox.textContent="आवाज सुनने में समस्या: "+event.error+
+  ". माइक की अनुमति जाँचें।";
+ };
+
+ recognition.onend=()=>{
+  listening=false;
+  micBtn.disabled=false;
+  const q=document.getElementById("question").value.trim();
+  if(q) askAI();
+  else statusBox.textContent="फिर से माइक दबाकर बोलें।";
+ };
+
+ try{
+  recognition.start();
+ }catch(e){
+  listening=false;
+  micBtn.disabled=false;
+  statusBox.textContent="माइक शुरू नहीं हुआ। दोबारा प्रयास करें।";
+ }
+}
+
+function stopListening(){
+ if(recognition && listening) recognition.stop();
+ listening=false;
+ micBtn.disabled=false;
+}
+
+async function askAI(){
+ if(busy) return;
+
+ const input=document.getElementById("question");
+ const question=input.value.trim();
+
+ if(!question){
+  statusBox.textContent="कृपया अपना सवाल लिखें या बोलें।";
+  return;
+ }
+
+ busy=true;
+ input.value="";
+ addMessage("आप: "+question,"user");
+ statusBox.textContent="SEHAT SAATHI जवाब तैयार कर रहा है...";
+
+ try{
+  let answer;
+
+  if(AI_API_URL){
+   const response=await fetch(AI_API_URL,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({message:question})
+   });
+
+   if(!response.ok) throw new Error("AI server error");
+
+   const data=await response.json();
+   answer=data.answer || data.reply;
+
+   if(!answer) throw new Error("No AI response");
+  }else{
+   answer=demoAnswer(question);
+   answer+="\n\nℹ️ यह अभी Demo Mode है। असली AI के विस्तृत और सवाल के अनुसार जवाब के लिए सुरक्षित AI API कनेक्शन जोड़ना जरूरी है।";
+  }
+
+  addMessage("💚 SEHAT SAATHI:\n\n"+answer,"ai");
+  speak(answer);
+  statusBox.textContent="जवाब तैयार है। अगला सवाल पूछिए।";
+
+ }catch(error){
+  addMessage(
+   "अभी AI से कनेक्शन नहीं हो पाया। कृपया बाद में प्रयास करें।",
+   "ai"
+  );
+  statusBox.textContent="AI कनेक्शन उपलब्ध नहीं है।";
+ }finally{
+  busy=false;
+ }
+}
+
+// API के बिना सीमित Demo जवाब
+function demoAnswer(q){
+ const s=q.toLowerCase();
+
+ if(/diet|डाइट|खाना|खानपान|वजन|कमजोरी|weight/.test(s)){
+  return `🌿 स्वास्थ्य और पोषण संबंधी सुझाव
+
+1. संतुलित भोजन:
+दाल, रोटी, चावल, हरी सब्जियाँ, फल और प्रोटीन वाले खाद्य पदार्थ लें।
+
+2. प्रोटीन:
+दूध, दही, पनीर, दाल, चना और अंडे (यदि खाते हैं) अच्छे विकल्प हैं।
+
+3. पानी:
+दिनभर पर्याप्त पानी पिएँ। जरूरत मौसम और गतिविधि के अनुसार बदलती है।
+
+4. नियमित दिनचर्या:
+समय पर भोजन करें और पर्याप्त नींद लें।
+
+5. व्यक्तिगत डाइट:
+सही डाइट बनाने के लिए उम्र, वजन, लंबाई, स्वास्थ्य समस्या और खानपान की पसंद जानना जरूरी है।
+
+यह सामान्य जानकारी है, व्यक्तिगत इलाज नहीं।`;
+ }
+
+ if(/exercise|व्यायाम|योग|कसरत/.test(s)){
+  return `🏃 व्यायाम संबंधी सामान्य जानकारी
+
+1. शुरुआत हल्की वॉक से करें।
+2. अपनी क्षमता के अनुसार धीरे-धीरे गतिविधि बढ़ाएँ।
+3. हल्की स्ट्रेचिंग कर सकते हैं।
+4. पर्याप्त पानी पिएँ।
+5. दर्द, चक्कर या सांस फूलने पर रुक जाएँ।
+
+बीमारी या चोट होने पर व्यायाम चुनने से पहले डॉक्टर की सलाह लें।`;
+ }
+
+ if(/symptom|लक्षण|बुखार|खांसी|दर्द|बीमारी|बीमार/.test(s)){
+  return `🩺 स्वास्थ्य संबंधी जानकारी
+
+आपके सवाल का सही उत्तर देने के लिए ये बातें महत्वपूर्ण हैं:
+
+1. समस्या कब से है?
+2. कौन-कौन से लक्षण हैं?
+3. लक्षण लगातार हैं या बीच-बीच में?
+4. क्या पहले से कोई बीमारी या दवा चल रही है?
+
+केवल लक्षणों से बीमारी की पुष्टि नहीं की जा सकती।
+गंभीर सांस की परेशानी, बेहोशी या सीने में तेज दर्द होने पर तुरंत इमरजेंसी सहायता लें।`;
+ }
+
+ return `💚 SEHAT SAATHI AI
+
+आपका सवाल समझ गया हूँ।
+
+मैं स्वास्थ्य, पोषण, व्यायाम और सामान्य देखभाल के बारे में सहायता कर सकता हूँ।
+
+कृपया अपना सवाल थोड़ा विस्तार से लिखें ताकि मैं उपलब्ध सामान्य जानकारी के आधार पर आपकी मदद कर सकूँ।
+
+ध्यान दें: अभी Demo Mode में सीमित जवाब उपलब्ध हैं। वास्तविक AI के लिए AI API कनेक्शन जरूरी है।`;
+}
+
+function clearChat(){
+ chat.innerHTML="";
+ addMessage("नमस्ते! 😊 नया सवाल पूछिए।","ai");
+ document.getElementById("question").value="";
+ stopSpeaking();
+ statusBox.textContent="नई बातचीत शुरू हो गई है।";
+}
+</script>
+
+</body>
+</html>
