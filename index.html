@@ -9,53 +9,85 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;font-family:Arial,sans-serif;
- background:linear-gradient(135deg,#e0f7fa,#e8f5e9);
- color:#173b38;
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eaf7f4;
+ color:#193b38;
 }
 header{
- background:#087e72;color:white;
- text-align:center;padding:22px 12px;
+ background:linear-gradient(135deg,#087e70,#13aa91);
+ color:white;
+ text-align:center;
+ padding:27px 15px;
 }
 header h1{margin:0;font-size:27px}
-header p{margin:8px 0 0}
-.container{
- max-width:750px;margin:18px auto;padding:15px;
-}
+header p{margin:9px 0 0}
+.container{max-width:750px;margin:auto;padding:15px}
 .card{
- background:white;border-radius:18px;
- padding:18px;margin-bottom:15px;
- box-shadow:0 3px 14px #00000012;
+ background:white;
+ padding:20px;
+ margin:15px 0;
+ border-radius:20px;
+ box-shadow:0 4px 15px #00000012;
 }
-h2{color:#087e72}
-#chat{
- min-height:180px;max-height:420px;
- overflow-y:auto;
+h2{color:#087e70;font-size:22px}
+label{display:block;font-weight:bold;margin:15px 0 7px}
+input,textarea,select{
+ width:100%;
+ padding:14px;
+ border:1px solid #b9d5cf;
+ border-radius:11px;
+ font-size:16px;
+ background:white;
 }
-.message{
- padding:13px;margin:10px 0;
- border-radius:12px;line-height:1.6;
- white-space:pre-wrap;
-}
-.user{background:#e0f2f1;text-align:right}
-.ai{background:#f1f8e9}
-textarea{
- width:100%;min-height:100px;
- border:1px solid #b5ccc5;border-radius:12px;
- padding:13px;font-size:16px;
-}
+textarea{min-height:110px;resize:vertical}
 button{
- border:0;border-radius:12px;
- padding:13px 16px;margin:5px;
- font-size:15px;font-weight:bold;
+ background:#078775;
+ color:white;
+ border:0;
+ border-radius:12px;
+ padding:13px 17px;
+ font-size:16px;
+ font-weight:bold;
+ margin:7px 3px;
  cursor:pointer;
 }
-.primary{background:#087e72;color:white}
-.voice{background:#ff8f00;color:white}
-.secondary{background:#e0f2f1;color:#075e55}
-button:disabled{opacity:.5}
-.status{font-size:14px;color:#56716c}
-.small{font-size:13px;color:#637a75}
+button.secondary{background:#315b72}
+button.light{background:#e2f5ef;color:#087e70}
+.result{
+ background:#edf8f4;
+ border-radius:15px;
+ padding:18px;
+ margin-top:18px;
+ line-height:1.8;
+ white-space:pre-wrap;
+ font-size:16px;
+}
+.result h3{color:#087e70}
+.tag{
+ display:inline-block;
+ background:#e0f5ed;
+ color:#087e70;
+ padding:7px 11px;
+ border-radius:20px;
+ margin:4px;
+}
+.warning{
+ background:#fff2e5;
+ padding:14px;
+ border-left:5px solid #e88a32;
+ border-radius:9px;
+ line-height:1.7;
+}
+.danger{
+ background:#ffeded;
+ padding:14px;
+ border-left:5px solid #d84343;
+ border-radius:9px;
+ line-height:1.7;
+}
+footer{text-align:center;padding:25px;color:#52716b}
+img{max-width:100%;border-radius:12px;margin-top:12px}
 </style>
 </head>
 
@@ -63,303 +95,325 @@ button:disabled{opacity:.5}
 
 <header>
 <h1>💚 SEHAT SAATHI AI</h1>
-<p>Your Personal Healthcare Assistant</p>
-<p>आपकी सेहत, हमारी प्राथमिकता</p>
+<p>आपकी सेहत, हमारा साथ</p>
+<p>Health • Diet • Exercise • Voice Guidance</p>
 </header>
 
 <div class="container">
 
 <div class="card">
-<h2>नमस्ते! मैं आपका Sehat Saathi हूँ। 👋</h2>
-<p>
-मुझसे अपनी सेहत, बीमारी, लक्षण, खानपान,
-व्यायाम, दवाइयों और स्वास्थ्य योजनाओं के बारे में पूछें।
-</p>
-<p class="small">
-आप हिंदी या अंग्रेजी में बोलकर अथवा लिखकर सवाल पूछ सकते हैं।
-</p>
+<h2>👩‍⚕️ स्वास्थ्य जानकारी</h2>
+
+<label>आपकी उम्र</label>
+<input id="age" type="number" placeholder="अपनी उम्र लिखें">
+
+<label>आपकी समस्या चुनें</label>
+<select id="problem">
+<option value="">-- बीमारी चुनें --</option>
+<option value="fever">बुखार</option>
+<option value="cold">सर्दी और जुकाम</option>
+<option value="cough">खाँसी</option>
+<option value="headache">सिरदर्द</option>
+<option value="stomach">पेट दर्द</option>
+<option value="diarrhea">दस्त</option>
+<option value="acidity">गैस और एसिडिटी</option>
+<option value="weakness">कमजोरी</option>
+<option value="anemia">खून की कमी</option>
+<option value="lowbp">लो BP</option>
+<option value="highbp">हाई BP</option>
+<option value="diabetes">डायबिटीज</option>
+<option value="period">पीरियड्स दर्द</option>
+</select>
+
+<label>अपने लक्षण विस्तार से लिखें</label>
+<textarea id="symptoms" placeholder="जैसे: मुझे 2 दिन से बुखार है, शरीर में दर्द और कमजोरी है..."></textarea>
+
+<button onclick="listen()">🎤 बोलकर बताएं</button>
+<button onclick="getGuidance()">💚 स्वास्थ्य सलाह पाएं</button>
+
+<p id="voiceStatus">Voice Assistant तैयार है।</p>
 </div>
 
 <div class="card">
-<h2>🎤 Voice Assistant</h2>
-<p class="status" id="status">
-माइक बटन दबाकर एक बार अपना सवाल बोलें।
-</p>
-<button class="voice" id="micBtn" onclick="startListening()">
-🎤 बोलकर पूछें
-</button>
-<button class="secondary" onclick="stopListening()">
-रोकें
-</button>
-<button class="secondary" onclick="stopSpeaking()">
-🔇 आवाज बंद करें
-</button>
+<h2>📋 आपका Health Guidance</h2>
+<div id="answer" class="result">
+आपकी स्वास्थ्य सलाह यहाँ दिखाई देगी।
+</div>
+<button onclick="speak()">🔊 जवाब सुनें</button>
+<button class="secondary" onclick="stopSpeak()">⏹ आवाज बंद करें</button>
 </div>
 
 <div class="card">
-<h2>💬 अपना सवाल लिखें</h2>
-<textarea id="question"
-placeholder="उदाहरण: कमजोरी दूर करने के लिए डाइट प्लान बताइए..."></textarea>
-<button class="primary" onclick="askAI()">
-पूछें ➤
-</button>
-<button class="secondary" onclick="clearChat()">
-नई बातचीत
-</button>
-</div>
-
-<div class="card">
-<h2>🩺 आपका स्वास्थ्य सहायक</h2>
-<div id="chat">
-<div class="message ai">
-नमस्ते! 😊 मैं आपकी कैसे मदद कर सकता हूँ?
-अपना सवाल पूछिए।
-</div>
-</div>
-</div>
-
-<div class="card">
-<h2>🌿 मैं किन विषयों में मदद कर सकता हूँ?</h2>
-<p>1. बीमारी और लक्षणों की जानकारी</p>
-<p>2. डाइट और पोषण योजना</p>
-<p>3. वजन बढ़ाने और स्वस्थ रहने के सुझाव</p>
-<p>4. एक्सरसाइज और योग</p>
-<p>5. महिलाओं और बच्चों का स्वास्थ्य</p>
-<p>6. बुजुर्गों की स्वास्थ्य देखभाल</p>
-<p>7. दवाइयों की सामान्य जानकारी</p>
-<p>8. डॉक्टर और अस्पताल की जानकारी</p>
-<p>9. लैब टेस्ट की जानकारी</p>
-<p>10. सरकारी स्वास्थ्य योजनाएँ</p>
-</div>
-
-<div class="card">
-<h2>⚠️ जरूरी स्वास्थ्य सूचना</h2>
-<p>
-यह सहायक सामान्य स्वास्थ्य जानकारी देता है।
-यह डॉक्टर की जांच, निदान या इलाज का विकल्प नहीं है।
-बिना डॉक्टर की सलाह दवा शुरू या बंद न करें।
-गंभीर लक्षणों में तुरंत चिकित्सा सहायता लें।
+<h2>📷 Health Report / Image</h2>
+<p>अपनी रिपोर्ट या स्वास्थ्य से संबंधित फोटो चुनें।</p>
+<input type="file" accept="image/*" onchange="showImage(event)">
+<div id="imagePreview"></div>
+<p style="font-size:13px;color:#637c75">
+यहाँ फोटो का केवल Preview दिखाई देगा। अभी AI द्वारा रिपोर्ट पढ़ने की सुविधा उपलब्ध नहीं है।
 </p>
 </div>
 
+<div class="card">
+<h2>❤️ जरूरी स्वास्थ्य सूचना</h2>
+<div class="danger">
+सांस लेने में परेशानी, सीने में दर्द, बेहोशी, दौरा, अचानक बोलने में परेशानी या शरीर के एक तरफ कमजोरी होने पर तुरंत इमरजेंसी सहायता लें। भारत में 112 पर कॉल करें।
 </div>
+<p>यह ऐप सामान्य स्वास्थ्य शिक्षा के लिए है। यह डॉक्टर की जांच, बीमारी के निदान या इलाज का विकल्प नहीं है।</p>
+</div>
+
+</div>
+
+<footer>
+💚 SEHAT SAATHI AI<br>
+स्वस्थ भारत • सुरक्षित भारत
+</footer>
 
 <script>
-// वास्तविक AI के लिए अपने सुरक्षित बैकएंड का URL यहाँ जोड़ें.
-// API key को कभी इस HTML में न डालें.
-const AI_API_URL = "";
 
-let recognition = null;
-let listening = false;
-let busy = false;
+const guidance = {
 
-const statusBox = document.getElementById("status");
-const micBtn = document.getElementById("micBtn");
-const chat = document.getElementById("chat");
+fever:{
+name:"बुखार",
+reason:"बुखार संक्रमण या अन्य स्वास्थ्य समस्याओं के कारण हो सकता है।",
+diet:"पानी, सूप, दाल, खिचड़ी, फल और हल्का पौष्टिक भोजन लें। पर्याप्त तरल लें।",
+avoid:"पानी की कमी न होने दें। बहुत अधिक तला-भुना भोजन और शराब से बचें।",
+exercise:"आराम करें। बुखार के दौरान भारी व्यायाम न करें।",
+care:"थर्मामीटर से तापमान मापें। आराम करें और लक्षणों पर नजर रखें।",
+doctor:"बुखार 3 दिन से अधिक रहे, बहुत तेज हो, हालत बिगड़े या शरीर में पानी की कमी हो तो डॉक्टर को दिखाएं। 3 महीने से कम उम्र के बच्चे को 38°C या अधिक बुखार हो तो तुरंत चिकित्सा सहायता लें।"
+},
 
-function addMessage(text,type){
- const div=document.createElement("div");
- div.className="message "+type;
- div.textContent=text;
- chat.appendChild(div);
- chat.scrollTop=chat.scrollHeight;
+cold:{
+name:"सर्दी और जुकाम",
+reason:"सामान्य सर्दी अक्सर वायरल संक्रमण के कारण होती है।",
+diet:"गुनगुना पानी, सूप, दाल, फल और संतुलित भोजन लें।",
+avoid:"धूम्रपान और धुएं से बचें।",
+exercise:"हल्के लक्षण हों तो आरामदायक गतिविधि कर सकते हैं। बुखार या कमजोरी हो तो आराम करें।",
+care:"आराम करें, हाथ साफ रखें और दूसरों को संक्रमण से बचाने के लिए खांसते समय मुंह ढकें।",
+doctor:"सांस लेने में परेशानी, सीने में दर्द, तेज बुखार या लक्षण बिगड़ने पर डॉक्टर से मिलें।"
+},
+
+cough:{
+name:"खाँसी",
+reason:"खाँसी वायरल संक्रमण, एलर्जी या अन्य श्वसन समस्याओं से हो सकती है।",
+diet:"पर्याप्त पानी और गर्म सूप लें। एक साल से अधिक उम्र वालों को शहद से कुछ राहत मिल सकती है।",
+avoid:"धुआं, धूल और धूम्रपान से दूर रहें।",
+exercise:"खाँसी ज्यादा हो या सांस फूलती हो तो व्यायाम न करें।",
+care:"आराम करें और खाँसी की अवधि तथा अन्य लक्षणों पर ध्यान दें।",
+doctor:"खून वाली खाँसी, सांस लेने में परेशानी, सीने में दर्द या लंबे समय तक खाँसी रहने पर डॉक्टर को दिखाएं।"
+},
+
+headache:{
+name:"सिरदर्द",
+reason:"नींद की कमी, तनाव, पानी की कमी या माइग्रेन जैसे कारण हो सकते हैं।",
+diet:"पर्याप्त पानी पिएं और समय पर भोजन करें।",
+avoid:"भोजन छोड़ने, नींद की कमी और तेज रोशनी से बचें यदि उनसे दर्द बढ़ता हो।",
+exercise:"आरामदायक टहलना और हल्की स्ट्रेचिंग कर सकते हैं, यदि दर्द कम हो।",
+care:"शांत कमरे में आराम करें और नींद पूरी करें।",
+doctor:"अचानक बहुत तेज सिरदर्द, बुखार के साथ गर्दन अकड़ना, बेहोशी, कमजोरी या बोलने में परेशानी हो तो तुरंत इमरजेंसी सहायता लें।"
+},
+
+stomach:{
+name:"पेट दर्द",
+reason:"गैस, कब्ज, संक्रमण या अन्य पेट संबंधी समस्याएं कारण हो सकती हैं।",
+diet:"हल्का भोजन, खिचड़ी, दाल और पर्याप्त पानी लें।",
+avoid:"तला-भुना और बहुत मसालेदार भोजन न लें यदि उससे दर्द बढ़ता हो।",
+exercise:"दर्द रहने तक भारी व्यायाम न करें।",
+care:"दर्द कब शुरू हुआ और किस जगह हो रहा है, इस पर ध्यान दें।",
+doctor:"तेज या बढ़ता दर्द, पेट में सूजन, लगातार उल्टी, खून या बुखार होने पर तुरंत जांच कराएं।"
+},
+
+diarrhea:{
+name:"दस्त",
+reason:"वायरल या बैक्टीरियल संक्रमण और दूषित भोजन-पानी इसके कारण हो सकते हैं।",
+diet:"ORS का घोल पैकेट पर दिए निर्देश के अनुसार बनाकर पिएं। खिचड़ी, केला और हल्का भोजन लें।",
+avoid:"दूषित पानी, बहुत तला हुआ भोजन और शराब से बचें।",
+exercise:"कमजोरी या पानी की कमी में व्यायाम न करें।",
+care:"हाथ साफ रखें और सुरक्षित पानी पिएं।",
+doctor:"पेशाब कम होना, बहुत प्यास, चक्कर, खून वाले दस्त, तेज दर्द या लगातार उल्टी होने पर तुरंत डॉक्टर से मिलें।"
+},
+
+acidity:{
+name:"गैस और एसिडिटी",
+reason:"एसिड रिफ्लक्स, अनियमित भोजन या कुछ खाद्य पदार्थों से परेशानी हो सकती है।",
+diet:"छोटे हिस्सों में भोजन करें। दलिया, खिचड़ी और हल्का भोजन ले सकते हैं।",
+avoid:"भोजन के तुरंत बाद न लेटें। मसालेदार, तैलीय भोजन और उन चीजों से बचें जिनसे परेशानी बढ़ती है।",
+exercise:"भोजन के बाद हल्की सैर करें। तुरंत भारी व्यायाम न करें।",
+care:"सोने से लगभग 3 घंटे पहले भोजन कर लें।",
+doctor:"निगलने में परेशानी, लगातार उल्टी, वजन घटना या सीने में दर्द होने पर जांच कराएं। सीने में दबाव या सांस की परेशानी हो तो इमरजेंसी सहायता लें।"
+},
+
+weakness:{
+name:"कमजोरी",
+reason:"नींद की कमी, कम भोजन, पानी की कमी, एनीमिया या अन्य समस्याएं कारण हो सकती हैं।",
+diet:"दाल, दूध, दही, पनीर, फल, सब्जियां, अनाज और प्रोटीन युक्त भोजन लें।",
+avoid:"भोजन छोड़ने और बिना सलाह सप्लीमेंट लेने से बचें।",
+exercise:"कमजोरी कम होने पर धीरे-धीरे हल्की सैर शुरू करें।",
+care:"पर्याप्त नींद लें और नियमित भोजन करें।",
+doctor:"कमजोरी लगातार बनी रहे, चक्कर आएं, सांस फूले या बेहोशी हो तो जांच कराएं।"
+},
+
+anemia:{
+name:"खून की कमी",
+reason:"आयरन, विटामिन B12 या फोलेट की कमी और खून बहने जैसी समस्याएं एनीमिया का कारण हो सकती हैं।",
+diet:"हरी पत्तेदार सब्जियां, दाल, चना, राजमा और विटामिन C वाले फल खाएं।",
+avoid:"बिना जांच और डॉक्टर की सलाह के आयरन की गोलियां शुरू न करें।",
+exercise:"बहुत कमजोरी या सांस फूलने पर व्यायाम न करें।",
+care:"डॉक्टर की सलाह से CBC और जरूरत के अनुसार आयरन तथा B12 की जांच कराएं।",
+doctor:"बहुत थकान, तेज धड़कन, सांस फूलना या चक्कर आने पर डॉक्टर से मिलें।"
+},
+
+lowbp:{
+name:"लो BP",
+reason:"पानी की कमी, कुछ दवाएं या अन्य स्वास्थ्य समस्याएं BP कम कर सकती हैं।",
+diet:"पर्याप्त पानी पिएं। नमक बढ़ाने से पहले डॉक्टर से सलाह लें।",
+avoid:"अचानक खड़े होने और लंबे समय तक खड़े रहने से बचें।",
+exercise:"चक्कर आने पर व्यायाम न करें। पहले बैठें या लेटें।",
+care:"BP सही तरीके से मापें और बार-बार कम आने पर डॉक्टर को दिखाएं।",
+doctor:"बेहोशी, भ्रम, ठंडी त्वचा या बहुत ज्यादा कमजोरी होने पर तुरंत चिकित्सा सहायता लें।"
+},
+
+highbp:{
+name:"हाई BP",
+reason:"उच्च रक्तचाप में अक्सर कोई लक्षण नहीं होते। नियमित जांच जरूरी है।",
+diet:"फल, सब्जियां, दालें और संतुलित भोजन लें। नमक कम रखें।",
+avoid:"अधिक नमक, तंबाकू और शराब से बचें। डॉक्टर की दवा खुद बंद न करें।",
+exercise:"BP नियंत्रित हो और डॉक्टर अनुमति दें तो नियमित हल्की सैर करें।",
+care:"BP रिकॉर्ड करें और नियमित जांच कराएं।",
+doctor:"BP 180/120 या अधिक आए तो एक मिनट बाद दोबारा मापें। फिर भी इतना हो तो तुरंत डॉक्टर से संपर्क करें। सीने में दर्द, सांस की परेशानी या कमजोरी जैसे लक्षण हों तो इमरजेंसी जाएं।"
+},
+
+diabetes:{
+name:"डायबिटीज",
+reason:"डायबिटीज में रक्त में शुगर का स्तर बढ़ा रहता है।",
+diet:"निश्चित समय पर संतुलित भोजन, साबुत अनाज, दालें और फाइबर वाली सब्जियां लें।",
+avoid:"मीठे पेय और बहुत अधिक चीनी से बचें। भोजन छोड़कर दवा न लें।",
+exercise:"डॉक्टर की सलाह के अनुसार नियमित सैर करें। पैरों की सुरक्षा का ध्यान रखें।",
+care:"ब्लड शुगर की नियमित जांच करें और निर्धारित दवा जारी रखें।",
+doctor:"बहुत अधिक प्यास, उल्टी, पेट दर्द, गहरी सांस या भ्रम होने पर तुरंत चिकित्सा सहायता लें।"
+},
+
+period:{
+name:"पीरियड्स का दर्द",
+reason:"मासिक धर्म के दौरान गर्भाशय के संकुचन से दर्द हो सकता है।",
+diet:"पानी, फल, सब्जियां और आयरन युक्त संतुलित भोजन लें।",
+avoid:"जो भोजन दर्द या पेट की परेशानी बढ़ाता हो उससे बचें।",
+exercise:"हल्की सैर और आरामदायक स्ट्रेचिंग कर सकती हैं।",
+care:"पेट के निचले हिस्से पर गर्म पानी की थैली रखें। आराम करें।",
+doctor:"बहुत तेज दर्द, बेहोशी, बुखार, असामान्य रक्तस्राव या गर्भावस्था की संभावना हो तो जांच कराएं।"
 }
 
-function stopSpeaking(){
+};
+
+function getGuidance(){
+
+ let p=document.getElementById("problem").value;
+ let age=document.getElementById("age").value;
+ let symptoms=document.getElementById("symptoms").value.trim();
+ let output=document.getElementById("answer");
+
+ if(!p){
+ output.innerHTML="कृपया पहले अपनी समस्या चुनें।";
+ return;
+ }
+
+ let d=guidance[p];
+
+ let text=
+"💚 आपकी समस्या: "+d.name+"\n\n"+
+"🔍 संभावित कारण:\n"+d.reason+"\n\n"+
+"🥗 डाइट प्लान:\n"+d.diet+"\n\n"+
+"🚫 क्या नहीं करना चाहिए:\n"+d.avoid+"\n\n"+
+"🏃 एक्सरसाइज:\n"+d.exercise+"\n\n"+
+"❤️ स्वास्थ्य देखभाल:\n"+d.care+"\n\n"+
+"👩‍⚕️ डॉक्टर को कब दिखाएं:\n"+d.doctor+"\n\n"+
+"📋 आपकी जानकारी:\n"+
+"उम्र: "+(age||"नहीं बताई गई")+"\n"+
+"अन्य लक्षण: "+(symptoms||"नहीं बताए गए")+"\n\n"+
+"ध्यान दें: यह सामान्य स्वास्थ्य जानकारी है, बीमारी का निदान नहीं। सही इलाज के लिए डॉक्टर से जांच कराएं।";
+
+ output.textContent=text;
+
  if("speechSynthesis" in window){
-  window.speechSynthesis.cancel();
+ window.speechSynthesis.cancel();
  }
 }
 
-function speak(text){
- if(!("speechSynthesis" in window)) return;
- stopSpeaking();
- const speech=new SpeechSynthesisUtterance(text);
- speech.lang=/[\u0900-\u097F]/.test(text)?"hi-IN":"en-IN";
- speech.rate=0.95;
- window.speechSynthesis.speak(speech);
-}
+function listen(){
 
-function startListening(){
- const SpeechRecognition =
- window.SpeechRecognition || window.webkitSpeechRecognition;
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 
- if(!SpeechRecognition){
-  statusBox.textContent=
-  "आपके ब्राउज़र में Voice Recognition उपलब्ध नहीं है। Chrome में प्रयास करें।";
-  return;
+ if(!SR){
+ alert("आपके ब्राउज़र में Voice Input उपलब्ध नहीं है। Chrome में प्रयास करें या लक्षण टाइप करें।");
+ return;
  }
 
- if(listening) return;
+ let rec=new SR();
+ rec.lang="hi-IN";
+ rec.continuous=false;
+ rec.interimResults=false;
 
- recognition=new SpeechRecognition();
- recognition.lang="hi-IN";
- recognition.continuous=false;
- recognition.interimResults=false;
- recognition.maxAlternatives=1;
+ document.getElementById("voiceStatus").textContent="🎤 आपकी बात सुन रहा हूं...";
 
- recognition.onstart=()=>{
-  listening=true;
-  micBtn.disabled=true;
-  statusBox.textContent="🎙️ सुन रहा हूँ... अपना सवाल बोलिए।";
+ rec.onresult=function(e){
+ let spoken=e.results[0][0].transcript;
+ document.getElementById("symptoms").value=spoken;
+ document.getElementById("voiceStatus").textContent="आपने कहा: "+spoken;
  };
 
- recognition.onresult=(event)=>{
-  const spoken=event.results[0][0].transcript;
-  document.getElementById("question").value=spoken;
-  statusBox.textContent="आपका सवाल समझ गया। जवाब तैयार कर रहा हूँ...";
+ rec.onerror=function(){
+ document.getElementById("voiceStatus").textContent="आवाज नहीं सुनाई दी। दोबारा प्रयास करें।";
  };
 
- recognition.onerror=(event)=>{
-  statusBox.textContent="आवाज सुनने में समस्या: "+event.error+
-  ". माइक की अनुमति जाँचें।";
+ rec.onend=function(){
+ document.getElementById("voiceStatus").textContent="Voice Assistant तैयार है।";
  };
 
- recognition.onend=()=>{
-  listening=false;
-  micBtn.disabled=false;
-  const q=document.getElementById("question").value.trim();
-  if(q) askAI();
-  else statusBox.textContent="फिर से माइक दबाकर बोलें।";
- };
+ rec.start();
+}
 
- try{
-  recognition.start();
- }catch(e){
-  listening=false;
-  micBtn.disabled=false;
-  statusBox.textContent="माइक शुरू नहीं हुआ। दोबारा प्रयास करें।";
+function speak(){
+
+ let text=document.getElementById("answer").textContent;
+
+ if(!text || text.includes("यहाँ दिखाई देगी")){
+ alert("पहले स्वास्थ्य सलाह प्राप्त करें।");
+ return;
+ }
+
+ if(!("speechSynthesis" in window)){
+ alert("आपके ब्राउज़र में Voice Output उपलब्ध नहीं है।");
+ return;
+ }
+
+ window.speechSynthesis.cancel();
+
+ let utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang="hi-IN";
+ utterance.rate=0.88;
+ utterance.pitch=1;
+
+ window.speechSynthesis.speak(utterance);
+}
+
+function stopSpeak(){
+ if("speechSynthesis" in window){
+ window.speechSynthesis.cancel();
  }
 }
 
-function stopListening(){
- if(recognition && listening) recognition.stop();
- listening=false;
- micBtn.disabled=false;
+function showImage(event){
+ let file=event.target.files[0];
+ if(!file)return;
+
+ let preview=document.getElementById("imagePreview");
+ preview.innerHTML="";
+
+ let img=document.createElement("img");
+ img.src=URL.createObjectURL(file);
+ img.alt="चुनी गई स्वास्थ्य फोटो";
+ preview.appendChild(img);
 }
 
-async function askAI(){
- if(busy) return;
-
- const input=document.getElementById("question");
- const question=input.value.trim();
-
- if(!question){
-  statusBox.textContent="कृपया अपना सवाल लिखें या बोलें।";
-  return;
- }
-
- busy=true;
- input.value="";
- addMessage("आप: "+question,"user");
- statusBox.textContent="SEHAT SAATHI जवाब तैयार कर रहा है...";
-
- try{
-  let answer;
-
-  if(AI_API_URL){
-   const response=await fetch(AI_API_URL,{
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({message:question})
-   });
-
-   if(!response.ok) throw new Error("AI server error");
-
-   const data=await response.json();
-   answer=data.answer || data.reply;
-
-   if(!answer) throw new Error("No AI response");
-  }else{
-   answer=demoAnswer(question);
-   answer+="\n\nℹ️ यह अभी Demo Mode है। असली AI के विस्तृत और सवाल के अनुसार जवाब के लिए सुरक्षित AI API कनेक्शन जोड़ना जरूरी है।";
-  }
-
-  addMessage("💚 SEHAT SAATHI:\n\n"+answer,"ai");
-  speak(answer);
-  statusBox.textContent="जवाब तैयार है। अगला सवाल पूछिए।";
-
- }catch(error){
-  addMessage(
-   "अभी AI से कनेक्शन नहीं हो पाया। कृपया बाद में प्रयास करें।",
-   "ai"
-  );
-  statusBox.textContent="AI कनेक्शन उपलब्ध नहीं है।";
- }finally{
-  busy=false;
- }
-}
-
-// API के बिना सीमित Demo जवाब
-function demoAnswer(q){
- const s=q.toLowerCase();
-
- if(/diet|डाइट|खाना|खानपान|वजन|कमजोरी|weight/.test(s)){
-  return `🌿 स्वास्थ्य और पोषण संबंधी सुझाव
-
-1. संतुलित भोजन:
-दाल, रोटी, चावल, हरी सब्जियाँ, फल और प्रोटीन वाले खाद्य पदार्थ लें।
-
-2. प्रोटीन:
-दूध, दही, पनीर, दाल, चना और अंडे (यदि खाते हैं) अच्छे विकल्प हैं।
-
-3. पानी:
-दिनभर पर्याप्त पानी पिएँ। जरूरत मौसम और गतिविधि के अनुसार बदलती है।
-
-4. नियमित दिनचर्या:
-समय पर भोजन करें और पर्याप्त नींद लें।
-
-5. व्यक्तिगत डाइट:
-सही डाइट बनाने के लिए उम्र, वजन, लंबाई, स्वास्थ्य समस्या और खानपान की पसंद जानना जरूरी है।
-
-यह सामान्य जानकारी है, व्यक्तिगत इलाज नहीं।`;
- }
-
- if(/exercise|व्यायाम|योग|कसरत/.test(s)){
-  return `🏃 व्यायाम संबंधी सामान्य जानकारी
-
-1. शुरुआत हल्की वॉक से करें।
-2. अपनी क्षमता के अनुसार धीरे-धीरे गतिविधि बढ़ाएँ।
-3. हल्की स्ट्रेचिंग कर सकते हैं।
-4. पर्याप्त पानी पिएँ।
-5. दर्द, चक्कर या सांस फूलने पर रुक जाएँ।
-
-बीमारी या चोट होने पर व्यायाम चुनने से पहले डॉक्टर की सलाह लें।`;
- }
-
- if(/symptom|लक्षण|बुखार|खांसी|दर्द|बीमारी|बीमार/.test(s)){
-  return `🩺 स्वास्थ्य संबंधी जानकारी
-
-आपके सवाल का सही उत्तर देने के लिए ये बातें महत्वपूर्ण हैं:
-
-1. समस्या कब से है?
-2. कौन-कौन से लक्षण हैं?
-3. लक्षण लगातार हैं या बीच-बीच में?
-4. क्या पहले से कोई बीमारी या दवा चल रही है?
-
-केवल लक्षणों से बीमारी की पुष्टि नहीं की जा सकती।
-गंभीर सांस की परेशानी, बेहोशी या सीने में तेज दर्द होने पर तुरंत इमरजेंसी सहायता लें।`;
- }
-
- return `💚 SEHAT SAATHI AI
-
-आपका सवाल समझ गया हूँ।
-
-मैं स्वास्थ्य, पोषण, व्यायाम और सामान्य देखभाल के बारे में सहायता कर सकता हूँ।
-
-कृपया अपना सवाल थोड़ा विस्तार से लिखें ताकि मैं उपलब्ध सामान्य जानकारी के आधार पर आपकी मदद कर सकूँ।
-
-ध्यान दें: अभी Demo Mode में सीमित जवाब उपलब्ध हैं। वास्तविक AI के लिए AI API कनेक्शन जरूरी है।`;
-}
-
-function clearChat(){
- chat.innerHTML="";
- addMessage("नमस्ते! 😊 नया सवाल पूछिए।","ai");
- document.getElementById("question").value="";
- stopSpeaking();
- statusBox.textContent="नई बातचीत शुरू हो गई है।";
-}
 </script>
-
 </body>
 </html>
